@@ -1,0 +1,110 @@
+class Student:
+    def __init__(self, last_name, age, group, course):
+        self.last_name = last_name
+        self.age = age
+        self.group = group
+        self.course = course
+
+def add_student(students):
+    
+    print("\nДобавление нового студента")
+      
+    last_name = input("Фамилия студента: ")
+    if last_name.lower() == 'стоп':
+        return False
+        
+    age = int(input("Возраст: "))
+    group = input("Группа: ")
+    course = int(input("Курс: "))
+    
+    student = Student(last_name, age, group, course)
+    students.append(student)
+    print("Студент добавлен!")
+    return True
+
+def delete_student(students):
+    
+    if not students:
+        print("Список студентов пуст!")
+        return
+    
+    
+    for i, student in enumerate(students, 1):
+        print(f"{i}. {student.last_name}, {student.age} лет, {student.group}, {student.course} курс")
+    
+    try:
+        student_num = int(input("\nВведите номер студента для удаления (0 для отмены): "))
+        if student_num == 0:
+            return
+        
+        if 1 <= student_num <= len(students):
+            deleted_student = students[student_num - 1]
+            students.pop(student_num - 1)
+            print(f"Студент {deleted_student.last_name} удален!")
+        else:
+            print("Неверный номер студента!")
+    except ValueError:
+        print("Введите корректный номер!")
+
+def main():
+    students = []
+    
+    print("Введите данные о студентах (для завершения введите 'стоп' в поле фамилии):")
+    
+    
+    while True:
+        if not add_student(students):
+            break
+    
+    
+    
+    while True:
+        print("\nДоступные действия:")
+        print("1 - Поиск по фамилии")
+        print("2 - Поиск по возрасту")
+        print("3 - Поиск по группе")
+        print("4 - Поиск по курсу")
+        print("5 - Добавить студента")
+        print("6 - Удалить студента")
+        print("7 - Показать всех студентов")
+        print("0 - Выход")
+        
+        choice = input("Выберите действие: ")
+        
+        if choice == '0':
+            print("Выход из программы...")
+            break
+        elif choice == '1':
+            search_value = input("Введите фамилию: ")
+            results = [s for s in students if s.last_name.lower() == search_value.lower()]
+        elif choice == '2':
+            search_value = int(input("Введите возраст: "))
+            results = [s for s in students if s.age == search_value]
+        elif choice == '3':
+            search_value = input("Введите группу: ")
+            results = [s for s in students if s.group.lower() == search_value.lower()]
+        elif choice == '4':
+            search_value = int(input("Введите курс: "))
+            results = [s for s in students if s.course == search_value]
+        elif choice == '5':
+            add_student(students)
+            continue
+        elif choice == '6':
+            delete_student(students)
+            continue
+        elif choice == '7':
+            results = students
+        else:
+            print("Неверный выбор!")
+            continue
+        
+        
+        if results:
+            print(f"\nНайдено {len(results)} студент(ов):")
+            for i, student in enumerate(results, 1):
+                print(f"{i}. {student.last_name}, {student.age} лет, {student.group}, {student.course} курс")
+        else:
+            print("Студенты не найдены!")
+
+if __name__ == "__main__":
+    main()
